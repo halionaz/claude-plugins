@@ -1,0 +1,14 @@
+{
+  "name": "halion",
+  "description": "halion의 개인 엔지니어링 원칙 플러그인",
+  "owner": {
+    "name": "halionaz"
+  },
+  "plugins": [
+    {
+      "name": "halion-engineering",
+      "source": "./plugins/halion-engineering",
+      "description": "코드 작성·리뷰·커밋에 대한 개인 원칙. 매 세션 핵심 원칙을 주입하고, 상세 규율은 스킬로 제공함."
+    }
+  ]
+}
