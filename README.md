@@ -37,8 +37,17 @@
 
 | hook | 무엇 |
 |---|---|
-| `inject-principles.sh` | `PRINCIPLES.md` 주입. 파일이 없으면 경고를 세션에 남긴다 |
+| `inject-principles.sh` | `PRINCIPLES.md` 주입. 없거나 못 읽으면 경고를 세션에 남긴다 |
 | `block-coauthor-trailer.sh` | `git commit`의 `Co-Authored-By` 트레일러를 차단(exit 2). 하네스 내장 프롬프트가 이 트레일러를 요구하므로 스킬만으로는 못 막는다 |
+
+훅 자신이 죽으면 조용히 통과한다(문법 오류 → exit 2가 아닌 코드 → PreToolUse는 통과시킴).
+고친 뒤에는 `sh -n hooks/*.sh`로 문법을 보고, 페이로드 픽스처로 부러뜨려 확인한다.
+
+픽스처는 **파일에 적어서** 넣는다 — 트레일러를 셸 명령줄에 직접 쓰면 그 명령이 훅에 막힌다.
+
+```
+sh hooks/block-coauthor-trailer.sh < case.json ; echo $?
+```
 
 출처: [ponytail](https://github.com/DietrichGebert/ponytail),
 [toss/frontend-fundamentals](https://github.com/toss/frontend-fundamentals/tree/main/fundamentals/code-quality)
@@ -61,9 +70,11 @@ claude --plugin-dir ~/Dropbox/DEV/claude-plugins/plugins/halion-engineering
 
 편집 후에는 `/reload-plugins`.
 
-검증은 `claude plugin validate plugins/halion-engineering`. **매니페스트 스키마만 본다** —
-`PRINCIPLES.md`나 `SKILL.md`가 없어도, `hooks.json`이 깨져 있어도 ✔가 뜬다. 레포 루트에서
-`claude plugin validate .`을 실행하면 마켓플레이스 매니페스트만 보고 플러그인은 쳐다보지도
-않으니 경로를 반드시 지정한다.
+검증은 `claude plugin validate plugins/halion-engineering`.
+
+- 잡는 것: 매니페스트 스키마, `hooks.json` 문법 (깨지면 플러그인 로드 전체가 죽는다고 알려준다)
+- **못 잡는 것: 파일 존재.** `PRINCIPLES.md`나 `SKILL.md`를 통째로 지워도 ✔가 뜬다
+- 레포 루트에서 `claude plugin validate .`을 실행하면 마켓플레이스 매니페스트만 보고 플러그인은
+  쳐다보지도 않는다. 경로를 반드시 지정한다
 
 `PRINCIPLES.md` 주입 실패는 hook이 세션 첫 줄에 경고로 알린다.
