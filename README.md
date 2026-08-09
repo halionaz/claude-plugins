@@ -31,6 +31,21 @@
 
 `PRINCIPLES.md`에는 **모든 코드에 불변하게 적용되는 것**만 둔다. 트랙별 상세는 스킬로 내린다.
 
+**hooks/**
+
+`inject-principles.sh` 하나다. `PRINCIPLES.md`를 주입하고, 없거나 못 읽으면 경고를 세션에
+남긴다. 고친 뒤에는 `sh -n hooks/*.sh`로 문법을 보고 `CLAUDE_PLUGIN_ROOT`를 빈 디렉토리로
+줘서 경고 경로를 부러뜨려 확인한다.
+
+**커밋 규칙은 훅으로 강제하지 않는다.** `Co-Authored-By` 트레일러 차단을 `PreToolUse`로
+넣었다가 뺐다 — 플러그인이 user 스코프라 모든 레포에 걸리는데, 트레일러가 규약인 레포
+(OSS 기여, 페어 커밋)에서 막히면 모델이 트레일러만 지우고 커밋해 공동저자가 조용히 사라진다.
+막으려던 것과 같은 형태의 결함을 반대 방향으로 만드는 셈이라 산문 강제로 되돌렸다.
+커맨드 문자열 파싱이 형태를 하나씩 따라잡는 싸움이 된 것도 이유다 — `-c`와 `-F` 네 형태는
+세 라운드에 걸쳐 닫았지만 에디터로 여는 커밋, `commit.template`, 따옴표 안 공백 경로는 끝내
+못 본다. 전부 보려면 최종 메시지 하나만 읽는 레포별 `commit-msg` 훅이어야 하는데, 그건
+플러그인으로 배포되지 않는다.
+
 출처: [ponytail](https://github.com/DietrichGebert/ponytail),
 [toss/frontend-fundamentals](https://github.com/toss/frontend-fundamentals/tree/main/fundamentals/code-quality)
 
@@ -50,4 +65,13 @@
 claude --plugin-dir ~/Dropbox/DEV/claude-plugins/plugins/halion-engineering
 ```
 
-편집 후에는 `/reload-plugins`. 검증은 `claude plugin validate`.
+편집 후에는 `/reload-plugins`.
+
+검증은 `claude plugin validate plugins/halion-engineering`.
+
+- 잡는 것: 매니페스트 스키마, `hooks.json` 문법 (깨지면 플러그인 로드 전체가 죽는다고 알려준다)
+- **못 잡는 것: 파일 존재.** `PRINCIPLES.md`나 `SKILL.md`를 통째로 지워도 ✔가 뜬다
+- 레포 루트에서 `claude plugin validate .`을 실행하면 마켓플레이스 매니페스트만 보고 플러그인은
+  쳐다보지도 않는다. 경로를 반드시 지정한다
+
+`PRINCIPLES.md` 주입 실패는 hook이 세션 첫 줄에 경고로 알린다.
