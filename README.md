@@ -41,8 +41,10 @@
 넣었다가 뺐다 — 플러그인이 user 스코프라 모든 레포에 걸리는데, 트레일러가 규약인 레포
 (OSS 기여, 페어 커밋)에서 막히면 모델이 트레일러만 지우고 커밋해 공동저자가 조용히 사라진다.
 막으려던 것과 같은 형태의 결함을 반대 방향으로 만드는 셈이라 산문 강제로 되돌렸다.
-커맨드 문자열을 파싱하는 방식으론 `-F`·`-c`·에디터·template 형태를 끝까지 못 따라잡는 것도
-이유다. 잡으려면 레포별 `commit-msg` 훅이어야 하는데 그건 플러그인으로 배포되지 않는다.
+커맨드 문자열 파싱이 형태를 하나씩 따라잡는 싸움이 된 것도 이유다 — `-c`와 `-F` 네 형태는
+세 라운드에 걸쳐 닫았지만 에디터로 여는 커밋, `commit.template`, 따옴표 안 공백 경로는 끝내
+못 본다. 전부 보려면 최종 메시지 하나만 읽는 레포별 `commit-msg` 훅이어야 하는데, 그건
+플러그인으로 배포되지 않는다.
 
 출처: [ponytail](https://github.com/DietrichGebert/ponytail),
 [toss/frontend-fundamentals](https://github.com/toss/frontend-fundamentals/tree/main/fundamentals/code-quality)

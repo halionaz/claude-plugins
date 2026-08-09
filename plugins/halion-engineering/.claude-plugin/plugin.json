@@ -1,7 +1,7 @@
 {
   "name": "halion-engineering",
   "description": "코드 작성·리뷰·커밋에 대한 개인 원칙. 매 세션 핵심 원칙을 주입하고, 상세 규율은 스킬로 제공함.",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "author": {
     "name": "halionaz"
   },
