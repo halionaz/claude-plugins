@@ -31,23 +31,18 @@
 
 `PRINCIPLES.md`에는 **모든 코드에 불변하게 적용되는 것**만 둔다. 트랙별 상세는 스킬로 내린다.
 
-**가드 (`hooks/`)**
+**hooks/**
 
-산문으로만 두면 스킬이 안 뜬 세션에서 새는 규칙을 기계로 잡는다.
+`inject-principles.sh` 하나다. `PRINCIPLES.md`를 주입하고, 없거나 못 읽으면 경고를 세션에
+남긴다. 고친 뒤에는 `sh -n hooks/*.sh`로 문법을 보고 `CLAUDE_PLUGIN_ROOT`를 빈 디렉토리로
+줘서 경고 경로를 부러뜨려 확인한다.
 
-| hook | 무엇 |
-|---|---|
-| `inject-principles.sh` | `PRINCIPLES.md` 주입. 없거나 못 읽으면 경고를 세션에 남긴다 |
-| `block-coauthor-trailer.sh` | `git commit`의 `Co-Authored-By` 트레일러를 차단(exit 2). 하네스 내장 프롬프트가 이 트레일러를 요구하므로 스킬만으로는 못 막는다 |
-
-훅 자신이 죽으면 조용히 통과한다(문법 오류 → exit 2가 아닌 코드 → PreToolUse는 통과시킴).
-고친 뒤에는 `sh -n hooks/*.sh`로 문법을 보고, 페이로드 픽스처로 부러뜨려 확인한다.
-
-픽스처는 **파일에 적어서** 넣는다 — 트레일러를 셸 명령줄에 직접 쓰면 그 명령이 훅에 막힌다.
-
-```
-sh hooks/block-coauthor-trailer.sh < case.json ; echo $?
-```
+**커밋 규칙은 훅으로 강제하지 않는다.** `Co-Authored-By` 트레일러 차단을 `PreToolUse`로
+넣었다가 뺐다 — 플러그인이 user 스코프라 모든 레포에 걸리는데, 트레일러가 규약인 레포
+(OSS 기여, 페어 커밋)에서 막히면 모델이 트레일러만 지우고 커밋해 공동저자가 조용히 사라진다.
+막으려던 것과 같은 형태의 결함을 반대 방향으로 만드는 셈이라 산문 강제로 되돌렸다.
+커맨드 문자열을 파싱하는 방식으론 `-F`·`-c`·에디터·template 형태를 끝까지 못 따라잡는 것도
+이유다. 잡으려면 레포별 `commit-msg` 훅이어야 하는데 그건 플러그인으로 배포되지 않는다.
 
 출처: [ponytail](https://github.com/DietrichGebert/ponytail),
 [toss/frontend-fundamentals](https://github.com/toss/frontend-fundamentals/tree/main/fundamentals/code-quality)
