@@ -9,7 +9,14 @@ set -eu
 
 PRINCIPLES="${CLAUDE_PLUGIN_ROOT}/PRINCIPLES.md"
 
-# 파일이 없으면 조용히 통과한다. 세션 시작을 막는 것보다 원칙이 빠지는 게 낫다.
-[ -f "$PRINCIPLES" ] || exit 0
+# 파일이 없어도 세션은 열어준다. 다만 조용히 넘어가지는 않는다 — 원칙이 빠진 세션과 적용된
+# 세션이 겉으로 같으면 빠진 걸 아무도 모른 채로 계속 쓴다. 경고를 stdout으로도 내보내는
+# 이유는 그게 모델까지 확실히 닿는 유일한 경로이기 때문이다(위 주석).
+if [ ! -f "$PRINCIPLES" ]; then
+  echo "[halion-engineering] PRINCIPLES.md 없음: $PRINCIPLES" >&2
+  echo "**halion-engineering 원칙 주입 실패** — \`$PRINCIPLES\`가 없음."
+  echo "이번 세션에는 원칙이 적용되지 않았음. 사용자에게 먼저 알릴 것."
+  exit 0
+fi
 
 cat "$PRINCIPLES"

@@ -31,6 +31,15 @@
 
 `PRINCIPLES.md`에는 **모든 코드에 불변하게 적용되는 것**만 둔다. 트랙별 상세는 스킬로 내린다.
 
+**가드 (`hooks/`)**
+
+산문으로만 두면 스킬이 안 뜬 세션에서 새는 규칙을 기계로 잡는다.
+
+| hook | 무엇 |
+|---|---|
+| `inject-principles.sh` | `PRINCIPLES.md` 주입. 파일이 없으면 경고를 세션에 남긴다 |
+| `block-coauthor-trailer.sh` | `git commit`의 `Co-Authored-By` 트레일러를 차단(exit 2). 하네스 내장 프롬프트가 이 트레일러를 요구하므로 스킬만으로는 못 막는다 |
+
 출처: [ponytail](https://github.com/DietrichGebert/ponytail),
 [toss/frontend-fundamentals](https://github.com/toss/frontend-fundamentals/tree/main/fundamentals/code-quality)
 
@@ -50,4 +59,11 @@
 claude --plugin-dir ~/Dropbox/DEV/claude-plugins/plugins/halion-engineering
 ```
 
-편집 후에는 `/reload-plugins`. 검증은 `claude plugin validate`.
+편집 후에는 `/reload-plugins`.
+
+검증은 `claude plugin validate plugins/halion-engineering`. **매니페스트 스키마만 본다** —
+`PRINCIPLES.md`나 `SKILL.md`가 없어도, `hooks.json`이 깨져 있어도 ✔가 뜬다. 레포 루트에서
+`claude plugin validate .`을 실행하면 마켓플레이스 매니페스트만 보고 플러그인은 쳐다보지도
+않으니 경로를 반드시 지정한다.
+
+`PRINCIPLES.md` 주입 실패는 hook이 세션 첫 줄에 경고로 알린다.
