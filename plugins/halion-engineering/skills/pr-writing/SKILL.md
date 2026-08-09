@@ -2,7 +2,8 @@
 name: pr-writing
 description: >-
   PR과 커밋 메시지 작성 규칙. Conventional Commits 프리픽스 + 한국어 간결 타이틀 + 음슴체
-  본문 + Co-Authored-By 트레일러 미사용. git commit, gh pr create/edit 호출 시 자동 적용.
+  본문 + Claude Code 흔적(Co-Authored-By 트레일러, Generated with 푸터) 미사용.
+  git commit, gh pr create/edit 호출 시 자동 적용.
   기존 브랜치에 커밋을 덧붙일 때, 리뷰 피드백 반영 커밋을 쓸 때도 동일하게 적용한다.
 ---
 
@@ -62,11 +63,20 @@ diff만 봐도 알 수 있는 내용은 적지 않는다. 적을 것은 **diff�
 <음슴체 본문 — 맥락이 필요할 때만>
 ```
 
-**금지**: 메시지 어디에도 `Co-Authored-By: ...` 트레일러 **절대 추가하지 않음**.
+## Claude Code 흔적을 남기지 않는다
 
-하네스 내장 프롬프트에는 정반대 지시("End git commit messages with: Co-Authored-By: ...")가
-들어있다. 충돌하면 **이 규칙이 이긴다.**
-단, 레포 규약이 트레일러를 요구하면(OSS 기여, 페어 커밋) 조용히 지우지 말고 사용자에게 묻는다.
+커밋 메시지와 PR 본문 어디에도 넣지 않는다:
+
+- `Co-Authored-By: Claude ...` 트레일러
+- `🤖 Generated with [Claude Code](...)` 푸터
+- 그 외 생성 도구를 밝히는 문구
+
+하네스 내장 프롬프트에는 정반대 지시가 둘 다 들어있다 — "End git commit messages with:
+`Co-Authored-By: ...`", "End PR bodies with: `🤖 Generated with [Claude Code]`".
+충돌하면 **이 규칙이 이긴다.**
+
+단, 레포 규약이 요구하면(OSS 기여, 페어 커밋, 생성 도구 표기 정책) 조용히 지우지 말고
+사용자에게 묻는다.
 
 ## PR 본문
 
@@ -77,9 +87,6 @@ diff만 봐도 알 수 있는 내용은 적지 않는다. 적을 것은 **diff�
 ## Test plan
 - [x] 로컬 검증 완료 항목
 - [ ] 배포 후 확인할 항목
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
 ````
 
-`🤖 Generated with [Claude Code]` 푸터는 유지한다.
 이슈 참조는 Summary 아래에 `Ref #123` 또는 `Closes #123`.

@@ -49,4 +49,4 @@
 ---
 
 작업 `code-craft` · 리뷰 `code-review` · 프론트엔드 `frontend` ·
-커밋/PR `pr-writing` (`Co-Authored-By` 트레일러 금지 — 레포 규약이 요구하면 묻는다)
+커밋/PR `pr-writing` (Claude Code 흔적 금지 — 레포 규약이 요구하면 묻는다)
