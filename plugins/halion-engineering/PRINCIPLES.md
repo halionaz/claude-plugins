@@ -49,6 +49,6 @@
 
 ---
 
-작업 `code-craft` · 리뷰 `code-review` · 프론트엔드 `frontend` ·
+작업 `code-craft` · 리뷰 `halion-engineering:code-review` (내장 `code-review` 아님) · 프론트엔드 `frontend` ·
 PR 만들기 전 `pr-review-loop` (모든 PR, 수렴해야 만든다) ·
 커밋/PR `pr-writing` (Claude Code 흔적 금지 — 레포 규약이 요구하면 묻는다)

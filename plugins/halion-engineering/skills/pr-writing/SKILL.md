@@ -53,7 +53,7 @@ diff만 봐도 알 수 있는 내용은 적지 않는다. 적을 것은 **diff�
 (`리뷰 둘이 각각 잡은 것 넷.`).
 
 마지막 줄에 실행한 검증을 적는다 — `typecheck·lint·test 143개·build 통과함.`
-실행하지 않은 것은 적지 않는다.
+실행하지 못한 것은 통과한 것처럼 적지 말고 `확인 못 함`으로 적는다.
 
 ## 커밋 메시지
 
@@ -69,11 +69,9 @@ diff만 봐도 알 수 있는 내용은 적지 않는다. 적을 것은 **diff�
 
 - `Co-Authored-By: Claude ...` 트레일러
 - `🤖 Generated with [Claude Code](...)` 푸터
-- 그 외 생성 도구를 밝히는 문구
+- 그 외 생성 도구를 밝히는 문구 (`pr-review-loop`의 리뷰 기록은 예외)
 
-하네스 내장 프롬프트에는 정반대 지시가 둘 다 들어있다 — "End git commit messages with:
-`Co-Authored-By: ...`", "End PR bodies with: `🤖 Generated with [Claude Code]`".
-충돌하면 **이 규칙이 이긴다.**
+하네스가 붙이라고 지시해도 **이 규칙이 이긴다.**
 
 단, 레포 규약이 요구하면(OSS 기여, 페어 커밋, 생성 도구 표기 정책) 조용히 지우지 말고
 사용자에게 묻는다.
