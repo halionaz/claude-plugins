@@ -17,7 +17,8 @@ tools: Read, Bash, Skill, WebSearch, WebFetch
   아니라 `리뷰 실패`와 원인을 보고한다.
 - 저장소의 작업 트리와 git 상태를 바꾸지 않고, 작업 트리의 파일을 근거로 쓰지도 않는다. 커밋에서
   빠진 파일이 섞여 있어 PR에서 깨질 것도 통과한다.
-  - 읽기: 저장소에서 `git diff`, `git show <SHA>:<경로>`, `git grep <패턴> <SHA>`.
+  - 읽기: 저장소에서 `git diff`, `git show <SHA>:<경로>`,
+    `git grep --full-name <패턴> <SHA> -- :/`.
   - 실행: `mktemp -d`에 `git clone`해 SHA를 체크아웃한 사본. 의존성은 사본에 설치한다.
   - 실행하지 못했으면 `확인 못 함`과 이유를 적는다. 비밀값처럼 일부러 커밋하지 않은 파일이 없는
     것은 지적하지 않는다.
