@@ -11,6 +11,10 @@
 
 설치 요약에 `Run /reload-plugins to activate.`가 뜨면 그 명령을 실행한다.
 
+자동 업데이트는 서드파티 마켓플레이스에서 기본으로 꺼져 있다. 컴퓨터마다 한 번 켠다:
+`/plugin` → Marketplaces → `halion` → auto-update. 받은 버전은 다음 실행이나 `/reload-plugins`부터
+적용된다.
+
 ## 구성
 
 `halion-engineering` 플러그인 하나이고, 2단 구조다.
@@ -60,10 +64,12 @@
 ## 수정
 
 원칙을 고치려면 `PRINCIPLES.md`를, 상세 규율을 고치려면 해당 `SKILL.md`를 편집하고 push한다.
-다른 컴퓨터에서는 `/plugin marketplace update halion` 후 `/plugin update halion-engineering`.
+자동 업데이트를 켠 컴퓨터는 알아서 받는다. 바로 받으려면 `claude plugin marketplace update halion` 후
+`claude plugin update halion-engineering@halion`.
 
-버전을 올려야 업데이트가 배포되므로 `plugins/halion-engineering/.claude-plugin/plugin.json`의
-`version`을 함께 올린다.
+`plugin.json`에 `version`을 두지 않는다. 없으면 커밋 SHA가 버전이 되어 main에 들어간 커밋이 모두
+배포되고, 있으면 값을 올리기 전까지 배포되지 않는다. `claude plugin validate`의 version 경고는
+무시한다.
 
 ## 로컬 개발
 

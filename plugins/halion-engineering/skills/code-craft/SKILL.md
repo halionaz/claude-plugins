@@ -95,4 +95,5 @@ if (now - draft.updatedAt > DRAFT_TTL_MS) remove(draft);
 요청받은 설명(리포트, 워크스루)은 예외이니 충분히 쓴다.
 
 실행한 검증만 사실대로 적는다: `typecheck·lint·test 143개·build 통과함`.
+실행하지 못한 것은 `확인 못 함`으로 적는다.
 실패한 게 있으면 출력과 함께 그대로 보고한다.
