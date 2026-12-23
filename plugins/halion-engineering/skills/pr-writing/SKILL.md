@@ -80,6 +80,8 @@ diff만 봐도 알 수 있는 내용은 적지 않는다. 적을 것은 **diff�
 
 ## PR 본문
 
+PR을 만들기 전에 `pr-review-loop`를 거친다.
+
 ````markdown
 ## Summary
 - 음슴체로 핵심 변경점 1~3줄
